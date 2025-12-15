@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deployment-my-nginx
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: add-nginx
+  template:
+    metadata:
+      labels:
+        app: add-nginx
+    spec:
+      containers:
+      - name: my-nginx
+        image: ghcr.io/mast898/my-nginx:1.0
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        ports:
+        - containerPort: 8080
